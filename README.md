@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ROKTO-SETU
+
+ROKTO-SETU is a blood donation platform designed to connect blood donors with people who need blood. It provides a centralized platform where users can find donors, create donation requests, and manage donation activities.
+
+## Purpose
+
+The goal of ROKTO-SETU is to make blood donation easier to coordinate, improve access to donor information, and encourage people to help save lives through voluntary blood donation.
+
+## Key Features
+
+- User registration and login.
+- Donor profiles with blood group and location information.
+- Search donors by blood group and location.
+- Browse available blood donation requests.
+- Create and manage personal donation requests.
+- Donation request status management.
+- Role-based dashboards for Admin, Donor, and Volunteer.
+- Admin user management.
+- Funding interface.
+- AI-powered blood donation assistant.
+- Avatar upload and profile management.
+- Responsive interface for desktop and mobile devices.
+
+## Technology Stack
+
+### Frontend
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+- GSAP
+- Lenis
+- Lucide React
+- Recharts
+
+### Authentication and Data
+- Better Auth
+- MongoDB
+- Zod
+
+### Additional Libraries
+- React Markdown
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js
+- npm
+- MongoDB connection
+- Backend API configuration
+
+### Installation
+
+Clone the client repository:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+git clone https://github.com/shehadraza/Rokto_Shetu.git
+cd Rokto_Shetu
