@@ -1,3 +1,4 @@
+
 import { MongoClient } from "mongodb";
 
 const originalUri = process.env.MONGODB_URI;
@@ -6,7 +7,7 @@ if (!originalUri) {
   throw new Error("MONGODB_URI is missing from .env.local");
 }
 
-function createMongoUri(uri: string): string {
+function createLocalMongoUri(uri: string): string {
   const match = uri.match(
     /^mongodb\+srv:\/\/(.+@)?([^/?]+)(\/[^?]*)?(\?.*)?$/,
   );
@@ -31,18 +32,20 @@ function createMongoUri(uri: string): string {
   );
 }
 
-const mongoUri = createMongoUri(originalUri);
+// Keep the local DNS workaround only for local development.
+// Production uses MongoDB Atlas's original SRV connection string.
+const mongoUri =
+  process.env.NODE_ENV === "production"
+    ? originalUri
+    : createLocalMongoUri(originalUri);
 
 const globalForMongo = globalThis as typeof globalThis & {
   mongoClient?: MongoClient;
 };
 
-const client =
+export const mongoClient =
   globalForMongo.mongoClient ?? new MongoClient(mongoUri);
 
-if (process.env.NODE_ENV !== "production") {
-  globalForMongo.mongoClient = client;
-}
+globalForMongo.mongoClient = mongoClient;
 
-export const mongoClient = client;
-export const mongoDatabase = client.db();
+export const mongoDatabase = mongoClient.db();
