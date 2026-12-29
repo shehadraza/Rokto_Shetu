@@ -3,6 +3,7 @@ import type { Request, Response, NextFunction } from "express";
 import mongoose, { Types } from "mongoose";
 
 import DonationRequest from "../donation-request/donation-request.model";
+import Funding from "../funding/funding.model";
 import type { AuthContext } from "../../middlewares/auth.middleware";
 
 type UserRole = "admin" | "donor" | "volunteer";
@@ -154,6 +155,7 @@ export async function getDashboardSummary(
       inProgressRequests,
       completedRequests,
       canceledRequests,
+      fundingTotals,
       recentRequests,
     ] = await Promise.all([
       usersCollection.countDocuments(),
@@ -165,12 +167,32 @@ export async function getDashboardSummary(
       DonationRequest.countDocuments({ status: "inprogress" }),
       DonationRequest.countDocuments({ status: "done" }),
       DonationRequest.countDocuments({ status: "canceled" }),
+      Funding.aggregate([
+        {
+          $match: {
+            status: "paid",
+            currency: "BDT",
+          },
+        },
+        {
+          $group: {
+            _id: null,
+            totalFunding: {
+              $sum: "$amount",
+            },
+          },
+        },
+      ]),
       DonationRequest.find()
         .sort({ createdAt: -1 })
         .limit(5)
         .select(requestFields)
         .lean(),
     ]);
+
+    const totalFunding = Number(
+      fundingTotals[0]?.totalFunding ?? 0,
+    );
 
     res.status(200).json({
       success: true,
@@ -191,6 +213,7 @@ export async function getDashboardSummary(
           inProgressRequests,
           completedRequests,
           canceledRequests,
+          totalFunding,
         },
         recentRequests,
       },

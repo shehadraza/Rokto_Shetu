@@ -64,6 +64,7 @@ type DashboardResponse = {
       totalDonors?: number;
       totalVolunteers?: number;
       totalAdmins?: number;
+      totalFunding?: number;
     };
     recentRequests?: RequestItem[];
   };
@@ -659,7 +660,6 @@ export default function DashboardClient() {
   ];
 
   // Admin and Volunteer share the same overview metrics.
-  // Funding is shown as unavailable until the real funding module is connected.
   const staffMetrics: Metric[] = [
     {
       label: "Total users",
@@ -670,10 +670,10 @@ export default function DashboardClient() {
     },
     {
       label: "Total funding",
-      value: "—",
+      value: `৳${numberValue(stats?.totalFunding).toLocaleString("en-US")}`,
       icon: HeartHandshake,
       tone: "green",
-      note: "Funding data not connected yet",
+      note: "Total successfully received funding",
     },
     {
       label: "Donation requests",
