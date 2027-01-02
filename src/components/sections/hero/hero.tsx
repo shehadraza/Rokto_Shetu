@@ -1,181 +1,148 @@
 
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import "./hero.css";
 
 const scenes = [
   {
-    eyebrow: "THE POWER OF ONE DROP",
+    style: "modern",
     title: (
       <>
         Every Drop
         <br />
-        Connects <em>a Life.</em>
+        <span>Connects a Life</span>
       </>
     ),
     description:
-      "A single drop carries the possibility of a new beginning.",
+      "A single donation can make a life-changing difference. Be the reason someone gets another chance.",
   },
   {
-    eyebrow: "A MOMENT OF TRANSFORMATION",
+    style: "elegant",
     title: (
       <>
-        A World
+        Give Blood
         <br />
-        <em>of Hope.</em>
+        <span>Give Hope</span>
       </>
     ),
     description:
-      "One small act can create a life-changing difference.",
+      "Your contribution matters. Connect with people who need blood and become part of something meaningful.",
   },
   {
-    eyebrow: "EVERY CELL MATTERS",
+    style: "editorial",
     title: (
       <>
-        Life in
+        Be Someone's
         <br />
-        <em>Every Drop.</em>
+        <span>Reason to Live</span>
       </>
     ),
     description:
-      "Every blood cell represents a chance to keep life moving.",
+      "Every donor has the power to make a difference. Your small act of kindness can save a life.",
   },
   {
-    eyebrow: "THE JOURNEY OF LIFE",
+    style: "minimal",
     title: (
       <>
-        Keep Life
+        Together We
         <br />
-        <em>Flowing.</em>
+        <span>Save Lives</span>
       </>
     ),
     description:
-      "Your decision can help someone see another tomorrow.",
+      "Join a community of donors and help make safe, timely blood donation accessible to everyone.",
   },
 ];
 
-const VIDEO_SOURCE = "/videos/hero/blood-drop-intro.mp4";
-
 export default function Hero() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [activeScene, setActiveScene] = useState(0);
+  const [currentScene, setCurrentScene] = useState(0);
 
-  function updateScene() {
-    const video = videoRef.current;
-
-    if (
-      !video ||
-      !Number.isFinite(video.duration) ||
-      video.duration <= 0
-    ) {
-      return;
-    }
-
-    const progress = video.currentTime / video.duration;
-
-    const nextScene = Math.min(
-      scenes.length - 1,
-      Math.floor(progress * scenes.length)
+  useEffect(() => {
+    const video = document.querySelector<HTMLVideoElement>(
+      ".rs-background-video"
     );
 
-    setActiveScene((currentScene) =>
-      currentScene === nextScene ? currentScene : nextScene
-    );
-  }
+    if (!video) return;
 
-  const currentScene = scenes[activeScene];
+    const handleTimeUpdate = () => {
+      if (!video.duration || !Number.isFinite(video.duration)) return;
+
+      const progress = video.currentTime / video.duration;
+      const nextScene = Math.min(
+        scenes.length - 1,
+        Math.floor(progress * scenes.length)
+      );
+
+      setCurrentScene((previous) =>
+        previous === nextScene ? previous : nextScene
+      );
+    };
+
+    video.addEventListener("timeupdate", handleTimeUpdate);
+
+    return () => {
+      video.removeEventListener("timeupdate", handleTimeUpdate);
+    };
+  }, []);
+
+  const scene = scenes[currentScene];
 
   return (
-    <section
-      className="rs-hero"
-      aria-label="ROKTO-SETU introduction"
-    >
-      <div className="rs-video-layer">
+    <section className="rs-hero">
+      <div className="rs-video-wrapper">
         <video
-          ref={videoRef}
           className="rs-background-video"
           autoPlay
           muted
           loop
           playsInline
           preload="auto"
-          onLoadedMetadata={updateScene}
-          onTimeUpdate={updateScene}
           aria-hidden="true"
         >
-          <source src={VIDEO_SOURCE} type="video/mp4" />
-          Your browser does not support HTML5 video.
+          <source
+            src="/videos/hero/blood-drop-intro.mp4"
+            type="video/mp4"
+          />
         </video>
+      </div>
 
-        <div className="rs-video-overlay" />
-        <div className="rs-motion-orb rs-motion-orb-one" />
-        <div className="rs-motion-orb rs-motion-orb-two" />
-        <div className="rs-motion-line" />
+      <div className="rs-hero-overlay" />
+
+      <div className="rs-hero-effects" aria-hidden="true">
+        <div className="rs-hero-glow rs-hero-glow-one" />
+        <div className="rs-hero-glow rs-hero-glow-two" />
+        <div className="rs-hero-line" />
       </div>
 
       <div className="rs-hero-container">
-        <div className="rs-hero-content">
-          {/* Only this content changes with the video */}
-          <div
-            className="rs-scene-content"
-            key={activeScene}
-            aria-live="polite"
-            aria-atomic="true"
-          >
-            <div className="rs-main-eyebrow">
-              <span className="rs-eyebrow-dot" />
-              {currentScene.eyebrow}
-            </div>
+        <div
+          className={`rs-hero-content rs-font-${scene.style}`}
+          key={currentScene}
+        >
+          <h1 className="rs-hero-title">{scene.title}</h1>
 
-            <h1 className="rs-main-heading">
-              {currentScene.title}
-            </h1>
-
-            <p className="rs-main-description">
-              {currentScene.description}
-            </p>
-          </div>
-
-          {/* Buttons stay outside the changing scene */}
-          <div className="rs-hero-actions">
-            <Link
-              href="/register"
-              className="rs-button rs-join-button"
-            >
-              <span>Join as a Donor</span>
-
-              <svg
-                viewBox="0 0 20 20"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4 10H16M10 4L16 10L10 16"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-
-              <span className="rs-button-shine" aria-hidden="true" />
-            </Link>
-
-            <Link
-              href="/search-donors"
-              className="rs-button rs-search-button"
-            >
-              <span>Search Donors</span>
-              <span className="rs-button-shine" aria-hidden="true" />
-            </Link>
-          </div>
+          <p className="rs-hero-description">{scene.description}</p>
         </div>
 
-        <div className="rs-hero-bottom">
-          <span className="rs-bottom-line" />
-          <span>ONE DROP CAN MAKE A DIFFERENCE</span>
+        <div className="rs-hero-actions">
+          <Link href="/register" className="rs-hero-button rs-primary-button">
+            Become a Donor
+            <span className="rs-button-arrow" aria-hidden="true">
+              →
+            </span>
+          </Link>
+
+          <Link
+            href="/search-donors"
+            className="rs-hero-button rs-secondary-button"
+          >
+            Find a Donor
+            <span className="rs-button-arrow" aria-hidden="true">
+              →
+            </span>
+          </Link>
         </div>
       </div>
     </section>

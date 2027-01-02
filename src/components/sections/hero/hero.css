@@ -1,31 +1,31 @@
 
-/* ========================================
-   ROKTO-SETU — CINEMATIC HERO
-======================================== */
+/* =========================================
+   ROKTO-SETU HERO SECTION
+========================================= */
 
 .rs-hero {
   position: relative;
   isolation: isolate;
+  display: flex;
+  align-items: center;
   width: 100%;
   height: 100vh;
   height: 100svh;
-  min-height: 680px;
-  max-height: 1050px;
+  min-height: 620px;
   overflow: hidden;
-  background: #16080d;
-  color: #fff;
+  background: #10070a;
+  color: #ffffff;
 }
 
-/* ========================================
-   VIDEO BACKGROUND
-======================================== */
+/* =========================================
+   FULLSCREEN VIDEO
+========================================= */
 
-.rs-video-layer {
+.rs-video-wrapper {
   position: absolute;
-  z-index: 0;
   inset: 0;
+  z-index: -3;
   overflow: hidden;
-  background: #16080d;
 }
 
 .rs-background-video {
@@ -35,655 +35,527 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center center;
 }
 
-.rs-video-overlay {
+/* =========================================
+   VIDEO OVERLAY
+========================================= */
+
+.rs-hero-overlay {
   position: absolute;
   inset: 0;
-  pointer-events: none;
+  z-index: -2;
   background:
     linear-gradient(
       90deg,
-      rgba(18, 5, 10, 0.88) 0%,
-      rgba(28, 5, 13, 0.72) 34%,
-      rgba(45, 5, 17, 0.25) 70%,
-      rgba(18, 5, 10, 0.42) 100%
+      rgba(12, 4, 7, 0.94) 0%,
+      rgba(20, 5, 10, 0.83) 38%,
+      rgba(20, 5, 10, 0.38) 72%,
+      rgba(12, 4, 7, 0.25) 100%
     ),
     linear-gradient(
       0deg,
-      rgba(15, 4, 8, 0.5) 0%,
-      transparent 48%
+      rgba(10, 3, 6, 0.55) 0%,
+      transparent 45%,
+      rgba(10, 3, 6, 0.2) 100%
     );
 }
 
-/* ========================================
-   CINEMATIC MOTION GRAPHICS
-======================================== */
+/* =========================================
+   BACKGROUND EFFECTS
+========================================= */
 
-.rs-motion-orb {
+.rs-hero-effects {
   position: absolute;
-  z-index: 1;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
   pointer-events: none;
-  border: 1px solid rgba(255, 119, 141, 0.18);
+}
+
+.rs-hero-glow {
+  position: absolute;
   border-radius: 50%;
-  opacity: 0.55;
+  filter: blur(100px);
+  opacity: 0.2;
+  animation: rsGlowMove 12s ease-in-out infinite alternate;
 }
 
-.rs-motion-orb-one {
-  top: 18%;
-  right: 12%;
-  width: 210px;
-  height: 210px;
-  box-shadow:
-    0 0 35px rgba(197, 31, 66, 0.12),
-    inset 0 0 35px rgba(197, 31, 66, 0.08);
-  animation: rs-orb-float 9s ease-in-out infinite;
+.rs-hero-glow-one {
+  top: 8%;
+  right: 8%;
+  width: 420px;
+  height: 420px;
+  background: #c51f42;
 }
 
-.rs-motion-orb-two {
-  right: 19%;
-  bottom: 14%;
-  width: 95px;
-  height: 95px;
-  border-color: rgba(198, 161, 91, 0.22);
-  animation: rs-orb-float 7s ease-in-out infinite reverse;
+.rs-hero-glow-two {
+  bottom: -15%;
+  left: 20%;
+  width: 300px;
+  height: 300px;
+  background: #8c102c;
+  animation-delay: -5s;
 }
 
-.rs-motion-line {
+.rs-hero-line {
   position: absolute;
   top: 0;
   right: 18%;
   width: 1px;
   height: 100%;
-  pointer-events: none;
   background: linear-gradient(
-    180deg,
+    to bottom,
     transparent,
-    rgba(255, 119, 141, 0.16),
+    rgba(255, 255, 255, 0.1),
     transparent
   );
-  transform: rotate(18deg);
-  transform-origin: center;
-  opacity: 0.55;
+  opacity: 0.5;
 }
 
-@keyframes rs-orb-float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
+@keyframes rsGlowMove {
+  from {
+    transform: translate3d(-20px, -10px, 0) scale(0.9);
   }
 
-  50% {
-    transform: translate3d(-12px, 16px, 0) scale(1.06);
+  to {
+    transform: translate3d(30px, 25px, 0) scale(1.15);
   }
 }
 
-/* ========================================
-   MAIN LAYOUT
-======================================== */
+/* =========================================
+   MAIN CONTAINER
+========================================= */
 
 .rs-hero-container {
   position: relative;
   z-index: 2;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
-  width: 100%;
-  max-width: 1600px;
-  height: 100%;
+  width: min(100% - 120px, 1480px);
+  min-height: 100%;
   margin-inline: auto;
-  padding: 100px clamp(34px, 7vw, 115px) 65px;
+  padding-block: 100px;
 }
+
+/* =========================================
+   CHANGING TEXT ANIMATION
+========================================= */
 
 .rs-hero-content {
   width: 100%;
-  max-width: 760px;
+  max-width: 850px;
+  animation: rsTextEnter 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-/* ========================================
-   VIDEO-SYNCED CONTENT
-======================================== */
-
-.rs-scene-content {
-  width: 100%;
-  min-height: 340px;
-  animation: rs-scene-enter 0.75s cubic-bezier(0.2, 0.75, 0.25, 1) both;
-}
-
-.rs-main-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin-bottom: 25px;
-  color: #ff8999;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2.8px;
-}
-
-.rs-eyebrow-dot {
-  position: relative;
-  flex: 0 0 auto;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #e52d54;
-  box-shadow: 0 0 12px rgba(229, 45, 84, 0.75);
-}
-
-.rs-eyebrow-dot::after {
-  position: absolute;
-  inset: -5px;
-  border: 1px solid rgba(255, 119, 141, 0.45);
-  border-radius: 50%;
-  content: "";
-  animation: rs-dot-pulse 2.2s ease-out infinite;
-}
-
-@keyframes rs-dot-pulse {
-  0% {
-    opacity: 0.8;
-    transform: scale(0.65);
-  }
-
-  100% {
-    opacity: 0;
-    transform: scale(1.9);
-  }
-}
-
-.rs-main-heading {
-  margin: 0;
-  color: #fff;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(58px, 6.5vw, 96px);
-  font-weight: 500;
-  line-height: 0.99;
-  letter-spacing: -3.8px;
-  text-shadow: 0 5px 28px rgba(0, 0, 0, 0.2);
-}
-
-.rs-main-heading em {
-  color: #ff778d;
-  font-weight: 500;
-  font-style: italic;
-}
-
-.rs-main-description {
-  max-width: 440px;
-  margin: 26px 0 0;
-  color: rgba(255, 255, 255, 0.84);
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-@keyframes rs-scene-enter {
+@keyframes rsTextEnter {
   from {
     opacity: 0;
-    transform: translate3d(0, 20px, 0);
-    filter: blur(5px);
+    transform: translateY(25px);
+    filter: blur(8px);
   }
 
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translateY(0);
     filter: blur(0);
   }
 }
 
-/* ========================================
-   BUTTONS — STABLE POSITION
-======================================== */
+/* =========================================
+   SHARED HEADING
+========================================= */
+
+.rs-hero-title {
+  margin: 0;
+  color: #ffffff;
+  text-wrap: balance;
+}
+
+.rs-hero-title span {
+  color: #e52b50;
+}
+
+/* =========================================
+   FONT STYLE 01 - MODERN
+========================================= */
+
+.rs-font-modern .rs-hero-title {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(58px, 7.1vw, 108px);
+  font-weight: 800;
+  line-height: 0.99;
+  letter-spacing: -0.075em;
+}
+
+.rs-font-modern .rs-hero-description {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* =========================================
+   FONT STYLE 02 - ELEGANT SERIF
+========================================= */
+
+.rs-font-elegant .rs-hero-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(60px, 7vw, 104px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+
+.rs-font-elegant .rs-hero-description {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* =========================================
+   FONT STYLE 03 - EDITORIAL
+========================================= */
+
+.rs-font-editorial .rs-hero-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(58px, 6.8vw, 100px);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.05;
+  letter-spacing: -0.065em;
+}
+
+.rs-font-editorial .rs-hero-description {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+/* =========================================
+   FONT STYLE 04 - MINIMAL
+========================================= */
+
+.rs-font-minimal .rs-hero-title {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(58px, 7vw, 102px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+}
+
+.rs-font-minimal .rs-hero-description {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.015em;
+}
+
+/* =========================================
+   SHARED DESCRIPTION
+========================================= */
+
+.rs-hero-description {
+  max-width: 540px;
+  margin: 30px 0 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.8;
+}
+
+/* =========================================
+   BUTTON CONTAINER
+   Separate from changing text
+========================================= */
 
 .rs-hero-actions {
-  position: relative;
-  z-index: 5;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 13px;
-  min-height: 54px;
-  margin-top: 12px;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 38px;
 }
 
-.rs-button {
+/* =========================================
+   BUTTON BASE
+========================================= */
+
+.rs-hero-button {
   position: relative;
-  isolation: isolate;
   display: inline-flex;
-  min-height: 52px;
   align-items: center;
   justify-content: center;
-  gap: 13px;
-  overflow: hidden;
-  padding: 0 23px;
+  gap: 14px;
+  min-height: 58px;
+  padding: 0 28px;
   border: 1px solid transparent;
-  border-radius: 4px;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.35px;
-  text-decoration: none;
+  border-radius: 999px;
+  overflow: hidden;
   cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  text-decoration: none;
   transition:
-    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-    background 0.35s ease,
-    border-color 0.35s ease,
-    box-shadow 0.35s ease;
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
 }
 
-.rs-button > span:not(.rs-button-shine) {
-  position: relative;
-  z-index: 2;
-  white-space: nowrap;
+.rs-button-arrow {
+  display: inline-block;
+  font-size: 19px;
+  line-height: 1;
+  transition: transform 0.25s ease;
 }
 
-.rs-button svg {
-  position: relative;
-  z-index: 2;
-  flex: 0 0 auto;
-  width: 17px;
-  height: 17px;
-  transition: transform 0.35s ease;
-}
+/* =========================================
+   PRIMARY BUTTON
+========================================= */
 
-.rs-button-shine {
-  position: absolute;
-  z-index: 1;
-  top: -50%;
-  left: -90%;
-  width: 45%;
-  height: 200%;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.42),
-    transparent
-  );
-  transform: skewX(-22deg);
-}
-
-.rs-button:hover .rs-button-shine {
-  animation: rs-button-shine 0.8s ease forwards;
-}
-
-@keyframes rs-button-shine {
-  from {
-    left: -90%;
-  }
-
-  to {
-    left: 150%;
-  }
-}
-
-/* Primary button */
-
-.rs-join-button {
+.rs-primary-button {
+  color: #ffffff;
   background: #c51f42;
   border-color: #c51f42;
-  box-shadow: 0 8px 28px rgba(160, 13, 48, 0.3);
-  animation: rs-button-glow 3.5s ease-in-out infinite;
+  box-shadow: 0 8px 30px rgba(197, 31, 66, 0.2);
 }
 
-.rs-join-button:hover {
-  background: #a81735;
-  border-color: #ff6b84;
-  box-shadow: 0 14px 36px rgba(210, 26, 69, 0.42);
-  transform: translateY(-4px);
-  animation: none;
+.rs-primary-button:hover {
+  color: #ffffff;
+  background: #e52b50;
+  border-color: #e52b50;
+  box-shadow: 0 12px 35px rgba(229, 43, 80, 0.35);
+  transform: translateY(-3px);
 }
 
-.rs-join-button:hover svg {
-  transform: translateX(5px);
+.rs-primary-button:hover .rs-button-arrow {
+  transform: translateX(4px);
 }
 
-@keyframes rs-button-glow {
-  0%,
-  100% {
-    box-shadow: 0 8px 25px rgba(160, 13, 48, 0.24);
-  }
+/* =========================================
+   SECONDARY BUTTON
+========================================= */
 
-  50% {
-    box-shadow:
-      0 9px 32px rgba(197, 31, 66, 0.42),
-      0 0 16px rgba(255, 119, 141, 0.12);
-  }
-}
-
-/* Secondary button */
-
-.rs-search-button {
-  border-color: rgba(255, 255, 255, 0.55);
+.rs-secondary-button {
+  color: #ffffff;
   background: rgba(255, 255, 255, 0.07);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(12px);
 }
 
-.rs-search-button:hover {
-  border-color: #ff778d;
-  background: rgba(197, 31, 66, 0.28);
+.rs-secondary-button:hover {
+  color: #ffffff;
+  background: rgba(197, 31, 66, 0.85);
+  border-color: #e52b50;
   box-shadow: 0 10px 30px rgba(197, 31, 66, 0.2);
-  transform: translateY(-4px);
+  transform: translateY(-3px);
 }
 
-.rs-button:active {
-  transform: translateY(-1px) scale(0.97);
+.rs-secondary-button:hover .rs-button-arrow {
+  transform: translateX(4px);
 }
 
-.rs-button:focus-visible {
-  outline: 2px solid #fff;
+/* =========================================
+   BUTTON PRESS ANIMATION
+========================================= */
+
+.rs-hero-button:active {
+  transform: scale(0.94);
+  transition-duration: 0.08s;
+}
+
+.rs-primary-button:active {
+  color: #a81735;
+  background: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 0 28px rgba(255, 255, 255, 0.3);
+}
+
+.rs-secondary-button:active {
+  color: #ffffff;
+  background: #c51f42;
+  border-color: #c51f42;
+}
+
+/* Keyboard accessibility */
+
+.rs-hero-button:focus-visible {
+  outline: 3px solid #ffffff;
   outline-offset: 5px;
 }
 
-/* ========================================
-   BOTTOM BRAND LINE
-======================================== */
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
 
-.rs-hero-bottom {
-  position: absolute;
-  right: clamp(34px, 7vw, 115px);
-  bottom: 32px;
-  left: clamp(34px, 7vw, 115px);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: rgba(255, 255, 255, 0.58);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 2.2px;
-}
-
-.rs-bottom-line {
-  display: block;
-  width: 35px;
-  height: 1px;
-  background: #ff778d;
-  box-shadow: 0 0 10px rgba(255, 119, 141, 0.55);
-}
-
-/* ========================================
-   TABLET
-======================================== */
-
-@media (max-width: 1000px) {
+@media (max-width: 1024px) {
   .rs-hero-container {
-    padding-inline: 48px;
+    width: calc(100% - 80px);
   }
 
   .rs-hero-content {
-    max-width: 650px;
+    max-width: 680px;
   }
 
-  .rs-main-heading {
-    font-size: clamp(56px, 7.5vw, 78px);
-  }
-
-  .rs-scene-content {
-    min-height: 315px;
-  }
-
-  .rs-main-description {
-    max-width: 390px;
-  }
-
-  .rs-motion-orb-one {
-    right: 8%;
-    width: 160px;
-    height: 160px;
-  }
-}
-
-/* ========================================
-   MOBILE — LANDSCAPE VIDEO
-======================================== */
-
-@media (max-width: 600px) {
-  .rs-hero {
-    height: clamp(345px, 96vw, 410px);
-    min-height: 345px;
-    max-height: none;
-    overflow: hidden;
-  }
-
-  .rs-video-layer {
-    background: #16080d;
-  }
-
-  /* Keep the original 16:9 video ratio */
-
-  .rs-background-video {
-    top: 82px;
-    right: auto;
-    bottom: auto;
-    left: 50%;
-    width: calc(100% - 24px);
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: contain;
-    object-position: center;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 8px;
-    background: #16080d;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
-    transform: translateX(-50%);
-  }
-
-  .rs-video-overlay {
-    top: 82px;
-    right: 12px;
-    bottom: auto;
-    left: 12px;
-    aspect-ratio: 16 / 9;
-    border-radius: 8px;
+  .rs-hero-overlay {
     background:
       linear-gradient(
         90deg,
-        rgba(18, 5, 10, 0.78),
-        rgba(28, 5, 13, 0.35)
+        rgba(12, 4, 7, 0.91) 0%,
+        rgba(20, 5, 10, 0.72) 65%,
+        rgba(12, 4, 7, 0.35) 100%
       ),
       linear-gradient(
         0deg,
-        rgba(15, 4, 8, 0.42),
-        rgba(15, 4, 8, 0.12)
+        rgba(10, 3, 6, 0.5),
+        transparent 70%
       );
-  }
-
-  /* Keep graphics subtle on smaller screens */
-
-  .rs-motion-orb-one {
-    top: 100px;
-    right: 16px;
-    width: 75px;
-    height: 75px;
-    opacity: 0.3;
-  }
-
-  .rs-motion-orb-two {
-    display: none;
-  }
-
-  .rs-motion-line {
-    display: none;
-  }
-
-  .rs-hero-container {
-    display: block;
-    width: 100%;
-    height: 100%;
-    padding: 0;
-  }
-
-  .rs-hero-content {
-    position: absolute;
-    z-index: 3;
-    top: 91px;
-    left: 27px;
-    width: calc(100% - 54px);
-    max-width: none;
-  }
-
-  .rs-scene-content {
-    min-height: 0;
-    animation-duration: 0.55s;
-  }
-
-  .rs-main-eyebrow {
-    gap: 7px;
-    margin-bottom: 9px;
-    font-size: 6.5px;
-    letter-spacing: 1.2px;
-  }
-
-  .rs-eyebrow-dot {
-    width: 5px;
-    height: 5px;
-  }
-
-  .rs-eyebrow-dot::after {
-    inset: -3px;
-  }
-
-  .rs-main-heading {
-    max-width: 100%;
-    font-size: clamp(24px, 7.2vw, 32px);
-    line-height: 0.98;
-    letter-spacing: -1.2px;
-    text-shadow: 0 3px 14px rgba(0, 0, 0, 0.48);
-  }
-
-  .rs-main-description {
-    max-width: 255px;
-    margin-top: 8px;
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 8px;
-    line-height: 1.5;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
-  }
-
-  /* Buttons remain outside the animated scene */
-
-  .rs-hero-actions {
-    gap: 7px;
-    min-height: 31px;
-    margin-top: 10px;
-  }
-
-  .rs-button {
-    min-height: 30px;
-    gap: 6px;
-    padding: 0 10px;
-    border-radius: 3px;
-    font-size: 7.5px;
-    letter-spacing: 0.1px;
-  }
-
-  .rs-button svg {
-    width: 11px;
-    height: 11px;
-  }
-
-  .rs-hero-bottom {
-    right: 20px;
-    bottom: 12px;
-    left: 20px;
-    gap: 7px;
-    font-size: 6px;
-    letter-spacing: 1.3px;
-  }
-
-  .rs-bottom-line {
-    width: 20px;
   }
 }
 
-/* ========================================
-   SMALL PHONES
-======================================== */
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
 
-@media (max-width: 380px) {
+@media (max-width: 600px) {
   .rs-hero {
-    height: 345px;
-    min-height: 345px;
+    height: 100vh;
+    height: 100svh;
+    min-height: 560px;
+    align-items: center;
   }
 
   .rs-background-video {
-    top: 82px;
-    width: calc(100% - 20px);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
   }
 
-  .rs-video-overlay {
-    top: 82px;
-    right: 10px;
-    left: 10px;
+  .rs-hero-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(12, 4, 7, 0.88) 0%,
+        rgba(20, 5, 10, 0.67) 100%
+      ),
+      linear-gradient(
+        0deg,
+        rgba(10, 3, 6, 0.62) 0%,
+        transparent 75%
+      );
+  }
+
+  .rs-hero-container {
+    width: calc(100% - 44px);
+    min-height: 100%;
+    padding-top: 100px;
+    padding-bottom: 70px;
   }
 
   .rs-hero-content {
-    top: 91px;
-    left: 23px;
-    width: calc(100% - 46px);
+    max-width: 100%;
   }
 
-  .rs-main-eyebrow {
-    margin-bottom: 7px;
-    font-size: 5.8px;
+  .rs-font-modern .rs-hero-title {
+    font-size: clamp(43px, 11.5vw, 68px);
   }
 
-  .rs-main-heading {
-    font-size: 24px;
-    letter-spacing: -1px;
+  .rs-font-elegant .rs-hero-title {
+    font-size: clamp(44px, 11vw, 66px);
   }
 
-  .rs-main-description {
-    max-width: 225px;
-    margin-top: 6px;
-    font-size: 7px;
-    line-height: 1.4;
+  .rs-font-editorial .rs-hero-title {
+    font-size: clamp(42px, 10.8vw, 64px);
+  }
+
+  .rs-font-minimal .rs-hero-title {
+    font-size: clamp(43px, 11.5vw, 68px);
+  }
+
+  .rs-hero-description {
+    max-width: 440px;
+    margin-top: 22px;
+    font-size: 14px;
+    line-height: 1.75;
   }
 
   .rs-hero-actions {
-    gap: 6px;
-    margin-top: 8px;
+    gap: 12px;
+    margin-top: 28px;
   }
 
-  .rs-button {
-    min-height: 27px;
-    padding-inline: 8px;
-    font-size: 6.8px;
+  .rs-hero-button {
+    min-height: 52px;
+    padding-inline: 21px;
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .rs-hero-glow-one {
+    top: 15%;
+    right: -25%;
+    width: 250px;
+    height: 250px;
+  }
+
+  .rs-hero-glow-two {
+    width: 200px;
+    height: 200px;
   }
 }
 
-/* ========================================
-   SHORT MOBILE SCREENS
-======================================== */
+/* =========================================
+   SMALL MOBILE
+========================================= */
 
-@media (max-width: 600px) and (max-height: 700px) {
-  .rs-hero {
-    height: 345px;
-    min-height: 345px;
+@media (max-width: 380px) {
+  .rs-hero-container {
+    width: calc(100% - 36px);
+  }
+
+  .rs-font-modern .rs-hero-title,
+  .rs-font-minimal .rs-hero-title {
+    font-size: 42px;
+  }
+
+  .rs-font-elegant .rs-hero-title {
+    font-size: 43px;
+  }
+
+  .rs-font-editorial .rs-hero-title {
+    font-size: 41px;
+  }
+
+  .rs-hero-description {
+    font-size: 13px;
+  }
+
+  .rs-hero-actions {
+    gap: 10px;
+  }
+
+  .rs-hero-button {
+    min-height: 48px;
+    padding-inline: 17px;
+    font-size: 11px;
   }
 }
 
-/* ========================================
-   ACCESSIBILITY
-======================================== */
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .rs-motion-orb,
-  .rs-eyebrow-dot::after,
-  .rs-join-button {
-    animation: none !important;
+  .rs-hero-content,
+  .rs-hero-glow {
+    animation: none;
   }
 
-  .rs-scene-content {
-    animation: none !important;
-  }
-
-  .rs-button,
-  .rs-button svg,
-  .rs-button-shine {
-    transition: none !important;
-    animation: none !important;
+  .rs-hero-button,
+  .rs-button-arrow {
+    transition: none;
   }
 }
